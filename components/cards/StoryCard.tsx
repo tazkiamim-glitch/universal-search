@@ -1,18 +1,19 @@
 export default function StoryCard({ title, caption, image }: { title: string; caption: string; image: string }) {
   return (
-    <div className="min-w-[180px] rounded-2xl overflow-hidden shadow-sm ring-1 ring-black/5 bg-white">
+    <div className="flex-shrink-0 w-40 space-y-2">
       <div className="relative">
-        <img src={image} alt={title} className="w-full h-28 object-cover" />
-        <div className="absolute inset-0 bg-black/20 grid place-items-center">
-          <div className="w-10 h-10 rounded-full bg-white/90 grid place-items-center">▶</div>
+        <img src={image} alt={title} className="w-full h-60 object-cover rounded-2xl" />
+        <div className="absolute inset-0 bg-black/20 rounded-2xl"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white/30 backdrop-blur-sm rounded-full flex items-center justify-center">
+          <span className="text-white text-lg">▶</span>
         </div>
+
       </div>
-      <div className="p-3">
-        <div className="text-sm font-semibold text-slate-800 line-clamp-1">{title}</div>
-        <div className="text-xs text-slate-500 line-clamp-1">{caption}</div>
-      </div>
+      <p className="text-sm font-semibold text-slate-700 line-clamp-2">{title} | {caption}</p>
     </div>
   )
 }
+
+
 
 

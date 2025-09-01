@@ -2,17 +2,19 @@ import { ChevronRight } from "lucide-react"
 
 export default function RoutineCard({ title, time }: { title: string; time: string }) {
   return (
-    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-black/5 p-4 flex items-center gap-3">
-      <div className="w-1.5 self-stretch rounded-full bg-gradient-to-b from-teal-400 to-pink-400" />
-      <div className="flex-1">
-        <div className="font-semibold text-slate-800">{title}</div>
-        <div className="text-sm text-slate-500">{time}</div>
-      </div>
-      <div>
-        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#4B6BFF] to-[#7A5CFF] text-white flex items-center justify-center shadow">
-          <ChevronRight className="w-5 h-5" />
+    <div className="w-full bg-white rounded-2xl shadow-md p-4 flex items-center gap-4 ring-1 ring-slate-100">
+      <div className="w-1.5 self-stretch bg-pink-500 rounded-full"></div>
+      <div className="flex-grow space-y-1">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-pink-500"></span>
+          <span className="text-xs font-semibold text-pink-500">লাইভ MCQ</span>
         </div>
+        <p className="font-bold text-slate-800 text-lg">{title}</p>
+        <p className="text-sm text-slate-500">{time}</p>
       </div>
+      <button className="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center shadow-lg">
+        <ChevronRight className="w-6 h-6" />
+      </button>
     </div>
   )
 }

@@ -1,18 +1,14 @@
 "use client"
+import Link from "next/link"
 import { Search } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
-import { useRouter } from "next/navigation"
 
 export default function SearchRow() {
-  const router = useRouter()
-  const [showHint, setShowHint] = useState(true)
   const [promptIndex, setPromptIndex] = useState(0)
-  const [intro, setIntro] = useState(true)
-  const [onboardingActive, setOnboardingActive] = useState(false)
   const prompts = useMemo(
     () => [
-      "Search your thoughts…",
-      "Find videos, notes, live classes…",
+      "Search your thoughts...",
+      "Find videos, notes, live classes...",
       "Stuck on Algebra? Type here!",
     ],
     [],
@@ -28,58 +24,18 @@ export default function SearchRow() {
   )
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      // onboarding window (soft glow/pulse for first few days)
-      const key = "onboardingStart"
-      const now = Date.now()
-      const existing = window.localStorage.getItem(key)
-      const start = existing ? Number(existing) : now
-      if (!existing) window.localStorage.setItem(key, String(now))
-      const days = (now - start) / (1000 * 60 * 60 * 24)
-      setOnboardingActive(days < 3)
-
-      // one-time intro micro motion
-      const t = setTimeout(() => setIntro(false), 350)
-      return () => clearTimeout(t)
-    }
-  }, [])
-
-  // cycle prompts every few seconds
-  useEffect(() => {
-    if (!showHint) return
     const id = setInterval(() => setPromptIndex((i) => (i + 1) % prompts.length), 4000)
     return () => clearInterval(id)
-  }, [showHint, prompts.length])
-
-  const handleClick = () => {
-    // keep the hint visible; no dismissal
-    router.push("/search")
-  }
+  }, [prompts.length])
 
   return (
-    <div className="w-full bg-white border-b border-gray-200">
-      <div className="mx-auto max-w-[480px] px-4 py-2 flex items-center justify-end">
-        {showHint && (
-          <span
-            className={`text-xs font-medium mr-2 transition-opacity duration-300 bg-clip-text text-transparent ${colorClasses[promptIndex % colorClasses.length]}`}
-            key={promptIndex}
-          >
-            {prompts[promptIndex]}
-          </span>
-        )}
-        <button
-          aria-label="Search"
-          onClick={handleClick}
-          className={
-            `p-1.5 rounded-full ring-1 ring-gray-300 text-gray-700 ` +
-            `hover:bg-gray-50 active:scale-95 transition transform ` +
-            `${intro ? "scale-110 rotate-6" : "scale-100 rotate-0"} ` +
-            `${onboardingActive ? "animate-pulse" : ""}`
-          }
-        >
-          <Search className="h-5 w-5" />
-        </button>
-      </div>
+    <div className="bg-white px-4 pt-4 pb-3">
+      <Link href="/search" className="flex items-center justify-between w-full text-left p-3 rounded-xl ring-1 ring-slate-200">
+        <span className="text-slate-400">{prompts[promptIndex]}</span>
+        <div className="w-8 h-8 rounded-full ring-1 ring-slate-300 flex items-center justify-center">
+          <Search className="h-5 w-5 text-slate-500" />
+        </div>
+      </Link>
     </div>
   )
 }

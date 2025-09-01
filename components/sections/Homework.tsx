@@ -4,12 +4,12 @@ import { homework } from "@/lib/mock/home"
 export default function Homework() {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-bold text-slate-800">তোমার হোমওয়ার্ক</h2>
-      <div className="flex gap-3 overflow-x-auto pb-1">
+      {/* Heading directly on page background */}
+      <h2 className="text-xl font-semibold text-slate-800 tracking-tight">তোমার হোমওয়ার্ক</h2>
+      {/* Only rows are cards (single layer) */}
+      <div className="flex flex-col gap-4">
         {homework.map((h) => (
-          <div key={h.id} className="min-w-[calc(100%-1rem)]">
-            <HomeworkCard title={h.title} countdown={h.countdown} />
-          </div>
+          <HomeworkCard key={h.id} title={h.title} countdown={h.countdown} />
         ))}
       </div>
     </section>

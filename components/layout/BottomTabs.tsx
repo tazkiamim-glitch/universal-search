@@ -13,15 +13,15 @@ const tabs = [
 export default function BottomTabs() {
   const pathname = usePathname()
   return (
-    <div className="fixed bottom-0 left-0 right-0 border-t border-black/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="mx-auto w-full max-w-[480px] px-1 py-2 flex items-center justify-around">
+    <div className="absolute bottom-0 left-0 right-0 z-10 bg-white border-t border-slate-200 w-full">
+      <div className="px-1 py-2 flex items-center justify-around">
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = pathname === href
           return (
-            <Link key={href} href={href} className="flex flex-col items-center gap-1 px-3 py-1">
-              <Icon className={`h-5 w-5 ${active ? "text-pink-600" : "text-slate-500"}`} />
-              <span className={`text-xs ${active ? "text-pink-600" : "text-slate-500"}`}>{label}</span>
-              <span className={`block h-0.5 w-8 rounded-full ${active ? "bg-pink-600" : "bg-transparent"}`} />
+            <Link key={href} href={href} className="flex flex-col items-center gap-1">
+              <Icon className={`h-6 w-6 ${active ? "text-pink-500" : "text-slate-500"}`} strokeWidth={2} />
+              <span className={`text-xs font-bold ${active ? "text-pink-500" : "text-slate-500"}`}>{label}</span>
+              <div className={`h-1 w-5 rounded-full mt-1 ${active ? "bg-pink-500" : "bg-transparent"}`}></div>
             </Link>
           )
         })}

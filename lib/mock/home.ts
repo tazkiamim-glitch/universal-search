@@ -1,7 +1,7 @@
 export const todayRoutine = [
   {
     id: "r1",
-    title: "English Exam 08 (Preposition)_Q…",
+    title: "English Exam 08",
     time: "08.00 PM – 08.00 PM | 24 ঘন্টা",
   },
 ]

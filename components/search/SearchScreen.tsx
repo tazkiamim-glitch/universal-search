@@ -149,8 +149,8 @@ export default function SearchScreen({ initialQuery }: Props) {
 
   return (
     <>
-    <div className="mx-auto w-full max-w-[480px] px-3 pb-24 relative">
-      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur pt-4">
+    <div className="w-full relative">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur p-4">
         {/* Header search input */}
         <form onSubmit={onSubmit} className="w-full">
           <div className="flex items-center gap-2 rounded-xl border bg-white shadow-sm px-3 py-2">
@@ -960,22 +960,7 @@ export default function SearchScreen({ initialQuery }: Props) {
         </div>
       )}
     </div>
-    {!showWelcome && !showEmptyState && (
-      <div className="fixed inset-x-0 bottom-0 z-50 pointer-events-none">
-        <div className="mx-auto w-full max-w-[480px] px-3 pb-4">
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              aria-label="Ask AI to explain"
-              className="rounded-full shadow-lg pointer-events-auto"
-            >
-              <Bot className="mr-2" />
-              Ask AI to explain
-            </Button>
-          </div>
-        </div>
-      </div>
-    )}
+
     </>
   );
 }
