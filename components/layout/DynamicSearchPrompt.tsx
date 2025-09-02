@@ -37,7 +37,7 @@ export default function DynamicSearchPrompt() {
   const current = prompts[index]
 
   return (
-    <div className="px-1 pt-0 pb-0">
+    <div className="pt-0 pb-0">
       <Link href="/search" className="flex items-center justify-between w-full text-left bg-white rounded-2xl shadow-sm border border-slate-200 px-4 py-3">
         <span
           className={

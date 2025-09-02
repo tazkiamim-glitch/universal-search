@@ -9,7 +9,7 @@ export const todayRoutine = [
 export const homework = [
   {
     id: "h1",
-    title: "Connectors-01 (Animated HW)",
+    title: "Connectors-01",
     countdown: "০ দিন • ০৬ ঘন্টা • ০১ মিনিট",
   },
 ]

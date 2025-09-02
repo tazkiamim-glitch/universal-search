@@ -1,3 +1,5 @@
+import { ChevronRight } from "lucide-react"
+
 export default function HomeworkCard({ title, countdown }: { title: string; countdown: string }) {
   return (
     <div className="w-full bg-white rounded-2xl shadow-md p-4 flex items-center gap-4 ring-1 ring-slate-100">
@@ -11,7 +13,7 @@ export default function HomeworkCard({ title, countdown }: { title: string; coun
         <p className="text-sm text-slate-500">{countdown}</p>
       </div>
       <button className="flex-shrink-0 w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center shadow-lg">
-        <span className="text-xl leading-none">›</span>
+        <ChevronRight className="w-6 h-6" />
       </button>
     </div>
   )

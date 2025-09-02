@@ -10,7 +10,7 @@ interface SearchResultCardProps {
   badge?: string
   badgeColor?: "red" | "blue" | "slate" | "purple"
   buttonText?: string
-  buttonVariant?: "primary" | "secondary" | "warning"
+  buttonVariant?: "primary" | "success" | "secondary" | "warning"
   onButtonClick?: () => void
   children?: React.ReactNode
   query?: string
@@ -39,9 +39,10 @@ export default function SearchResultCard({
 
   const buttonVariants = {
     primary: "px-4 py-2 border border-blue-600 text-blue-600 font-semibold rounded-full text-sm hover:bg-blue-50",
+    success: "px-4 py-2 bg-green-600 text-white font-semibold rounded-full text-sm hover:bg-green-700",
     secondary: "px-4 py-2 bg-yellow-400 text-yellow-900 font-semibold rounded-full text-sm hover:bg-yellow-300",
     warning: "px-4 py-2 bg-yellow-400 text-yellow-900 font-semibold rounded-full text-sm hover:bg-yellow-300"
-  }
+  } as const
 
   return (
     <div className="bg-white rounded-2xl p-4 ring-1 ring-slate-200/50 shadow-sm space-y-1">
@@ -79,9 +80,10 @@ export function VideoResultCard({
 
   const buttonVariants = {
     primary: "px-4 py-2 border border-blue-600 text-blue-600 font-semibold rounded-full text-sm hover:bg-blue-50",
+    success: "px-4 py-2 bg-green-600 text-white font-semibold rounded-full text-sm hover:bg-green-700",
     secondary: "px-4 py-2 bg-yellow-400 text-yellow-900 font-semibold rounded-full text-sm hover:bg-yellow-300",
     warning: "px-4 py-2 bg-yellow-400 text-yellow-900 font-semibold rounded-full text-sm hover:bg-yellow-300"
-  }
+  } as const
 
   return (
     <div className="flex items-center gap-4 bg-white rounded-2xl p-3 ring-1 ring-slate-200/50 shadow-sm">

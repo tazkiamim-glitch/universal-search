@@ -18,6 +18,13 @@ export function VideoCard({ item, breadcrumb, progressPct, onPrimary, onOpen, to
   const isAnimated = item.type === "ANIMATED_VIDEO";
   const isGuideline = item.type === "GUIDELINE_VIDEO";
   const isStory = item.type === "STORY";
+  const thumbnailSrc = isLive
+    ? "/liveclass.webp"
+    : isRecorded
+    ? "/recordedclass.webp"
+    : isAnimated
+    ? "/animatedvideo.jpg"
+    : "/placeholder.jpg";
 
   const timeOrDuration = isLive
     ? (item.startsAt ? relativeOrTime(item.startsAt) : undefined)
@@ -25,11 +32,12 @@ export function VideoCard({ item, breadcrumb, progressPct, onPrimary, onOpen, to
 
   const primary = getPrimaryAction(item);
   const badge = getTypeBadge(item);
+  const showBadge = item.type === "LIVE_CLASS";
 
   return (
     <div
       role="listitem"
-      className="w-full text-left border rounded-xl p-3 bg-card text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
+      className="w-full text-left border border-blue-100 rounded-xl p-3 bg-blue-50 text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-200"
       onClick={onOpen}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen?.(); } }}
       tabIndex={0}
@@ -40,12 +48,15 @@ export function VideoCard({ item, breadcrumb, progressPct, onPrimary, onOpen, to
           <div className="relative">
             <AspectRatio ratio={16/9}>
               <img
-                src="/placeholder.jpg"
+                src={thumbnailSrc}
                 alt={`${item.title} thumbnail`}
                 className="h-full w-full object-cover rounded-md border"
               />
             </AspectRatio>
-            <span className={`absolute left-1 top-1 text-[11px] px-2 py-0.5 rounded-full ${badge.className}`}>{badge.label}</span>
+            {showBadge && (
+              <span className={`absolute left-1 top-1 text-[11px] px-2 py-0.5 rounded-full ${badge.className}`}>{badge.label}</span>
+            )}
+            {/* Premium tag removed per request */}
           </div>
         </div>
         <div className="min-w-0 flex-1">
@@ -54,6 +65,9 @@ export function VideoCard({ item, breadcrumb, progressPct, onPrimary, onOpen, to
             {isLive && timeOrDuration && <span>{timeOrDuration}</span>}
             {!isLive && timeOrDuration && <span>{timeOrDuration}</span>}
             {breadcrumb && <span className="truncate">{tokens ? highlight(breadcrumb, tokens) : breadcrumb}</span>}
+            {item.statsText && (
+              <span className="text-[11px] px-2 py-0.5 rounded-full bg-gray-50 text-gray-600">{item.statsText}</span>
+            )}
             {progressPct != null && !isLive && (
               <span aria-label={`Watched ${progressPct}%`}>{`Watched ${progressPct}%`}</span>
             )}
@@ -70,7 +84,7 @@ export function VideoCard({ item, breadcrumb, progressPct, onPrimary, onOpen, to
             onClick={(e) => { e.stopPropagation(); onPrimary?.(); }}
             aria-label={primary.aria}
           >
-            {primary.label}
+            {primary.label === "Unlock" ? "🔒 Unlock" : primary.label}
           </button>
         </div>
       </div>
@@ -110,7 +124,7 @@ function isLiveNow(startsAt?: string): boolean {
 function getPrimaryAction(item: Content): { label: string; className: string; aria: string } {
   if (item.type === "LIVE_CLASS") {
     return isLiveNow(item.startsAt)
-      ? { label: "Join Now", className: "bg-green-600 text-white", aria: "Join live class" }
+      ? { label: "Join", className: "bg-green-600 text-white", aria: "Join live class" }
       : { label: "Remind Me", className: "border bg-white", aria: "Set reminder for live class" };
   }
   if (item.isFree) return { label: "Watch", className: "bg-blue-600 text-white", aria: "Watch video" };
@@ -127,5 +141,7 @@ function getTypeBadge(item: Content): { label: string; className: string } {
     default: return { label: "Video", className: "bg-slate-600 text-white" };
   }
 }
+
+// Premium tag removed per request
 
 

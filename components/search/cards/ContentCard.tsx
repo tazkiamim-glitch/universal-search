@@ -25,7 +25,7 @@ export function ContentCard({ content, compact }: { content: Content; compact?: 
   const leftIcon = getLeftEmoji(content);
 
   return (
-    <div role="listitem" className={`border rounded-lg ${compact?"p-2":"p-3"} bg-card text-card-foreground`}>
+    <div role="listitem" className={`border border-blue-100 rounded-lg ${compact?"p-2":"p-3"} bg-blue-50 text-card-foreground`}>
       <div className="flex items-start gap-3">
         <div className="h-10 w-10 shrink-0 rounded-lg bg-gray-50 flex items-center justify-center text-lg">{leftIcon}</div>
         <div className="min-w-0 flex-1">

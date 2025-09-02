@@ -24,7 +24,7 @@ export function NoteCard({ item, breadcrumb, pages, updatedText, progressPct, on
   return (
     <div
       role="listitem"
-      className="w-full text-left border rounded-xl p-3 bg-card text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
+      className="w-full text-left border border-blue-100 rounded-xl p-3 bg-blue-50 text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-200"
       onClick={onOpen}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen?.(); } }}
       tabIndex={0}
@@ -33,14 +33,18 @@ export function NoteCard({ item, breadcrumb, pages, updatedText, progressPct, on
       <div className="flex items-start gap-3">
         <div className="relative h-16 w-12 shrink-0">
           <div className="h-full w-full rounded-md border bg-white flex items-center justify-center text-lg">📄</div>
-          <span className={`absolute left-1 top-1 text-[11px] px-2 py-0.5 rounded-full ${badge.className}`}>{badge.label}</span>
+          {/* Hide all badges for notes */}
           {pages != null && (
             <span className="absolute right-1 bottom-1 text-[10px] px-1.5 py-0.5 rounded bg-black/70 text-white">{pages}p</span>
           )}
+          {/* Premium tag removed per request */}
         </div>
         <div className="min-w-0 flex-1">
           <div className="font-semibold truncate" title={item.title}>{tokens ? highlight(item.title, tokens) : item.title}</div>
           <div className="mt-1 text-xs text-muted-foreground truncate">{tokens ? highlight(meta.join(" • "), tokens) : meta.join(" • ")}</div>
+          {item.statsText && (
+            <div className="mt-1 text-[11px] px-2 py-0.5 inline-flex rounded-full bg-gray-50 text-gray-600">{item.statsText}</div>
+          )}
           {progressPct != null && (
             <div className="mt-2 inline-flex items-center gap-2">
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Read {progressPct}%</span>
@@ -56,26 +60,15 @@ export function NoteCard({ item, breadcrumb, pages, updatedText, progressPct, on
             onClick={(e) => { e.stopPropagation(); onPrimary?.(); }}
             aria-label={primary.aria}
           >
-            {primary.label}
+            {primary.label === "Unlock" ? "🔒 Unlock" : primary.label}
           </button>
-          <IconButton label="Download" onClick={(e) => e.stopPropagation()}>⬇</IconButton>
         </div>
       </div>
     </div>
   );
 }
 
-function IconButton({ label, onClick, children }: { label: string; onClick?: (e: React.MouseEvent) => void; children: React.ReactNode }) {
-  return (
-    <button
-      className="h-9 w-9 inline-flex items-center justify-center rounded-full border hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
-      aria-label={label}
-      onClick={onClick}
-    >
-      <span className="text-sm">{children}</span>
-    </button>
-  );
-}
+// Download icon/button removed per request
 
 function getTypeBadge(item: Content): { label: string; className: string } {
   switch (item.type) {
@@ -90,5 +83,7 @@ function getPrimaryAction(item: Content): { label: string; className: string; ar
   if (item.isFree) return { label: "Read", className: "bg-blue-600 text-white", aria: "Read note" };
   return { label: "Unlock", className: "bg-yellow-200 text-yellow-900", aria: "Unlock note" };
 }
+
+// Premium tag removed per request
 
 

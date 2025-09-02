@@ -22,7 +22,7 @@ export default function SearchSection({
           {icon && <span>{icon}</span>}
           {title}
         </h3>
-        {onSeeAll && itemCount > 1 && (
+        {onSeeAll && itemCount > 3 && (
           <button 
             onClick={onSeeAll}
             className="text-sm font-semibold text-blue-600 hover:text-blue-700"

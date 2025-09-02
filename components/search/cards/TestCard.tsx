@@ -23,19 +23,30 @@ export function TestCard({ item, breadcrumb, questions, timeLimitMin, lastScoreT
   return (
     <div
       role="listitem"
-      className="w-full text-left border rounded-xl p-3 bg-card text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
+      className="w-full text-left border border-blue-100 rounded-xl p-3 bg-blue-50 text-card-foreground transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-200"
       onClick={onOpen}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen?.(); } }}
       tabIndex={0}
       aria-label={`Open ${item.title}`}
     >
       <div className="flex items-start gap-3">
-        <div className="relative h-12 w-12 shrink-0 rounded-md border bg-white flex items-center justify-center text-lg">🧪
-          <span className={`absolute -top-1 -right-1 text-[11px] px-2 py-0.5 rounded-full ${badge.className}`}>{badge.label}</span>
+        <div className="relative h-12 w-12 shrink-0 rounded-md border bg-white flex items-center justify-center text-lg">
+          {item.type === "QUIZ" ? (
+            <img src="/mcq.jfif" alt="MCQ" className="h-full w-full object-cover rounded-md" />
+          ) : (
+            <span>🧪</span>
+          )}
+          {item.type === "LIVE_EXAM" && (
+            <span className={`absolute -top-1 -right-1 text-[11px] px-2 py-0.5 rounded-full ${badge.className}`}>{badge.label}</span>
+          )}
+          {/* Premium tag removed per request */}
         </div>
         <div className="min-w-0 flex-1">
           <div className="font-semibold truncate" title={item.title}>{tokens ? highlight(item.title, tokens) : item.title}</div>
           <div className="mt-1 text-xs text-muted-foreground truncate">{tokens ? highlight(meta.join(" • "), tokens) : meta.join(" • ")}</div>
+          {item.statsText && (
+            <div className="mt-1 text-[11px] px-2 py-0.5 inline-flex rounded-full bg-gray-50 text-gray-600">{item.statsText}</div>
+          )}
           {lastScoreText && (
             <div className="mt-1 text-[11px] px-2 py-0.5 inline-flex rounded-full bg-gray-100 text-gray-700">{lastScoreText}</div>
           )}
@@ -46,7 +57,7 @@ export function TestCard({ item, breadcrumb, questions, timeLimitMin, lastScoreT
             onClick={(e) => { e.stopPropagation(); onPrimary?.(); }}
             aria-label={primary.aria}
           >
-            {primary.label}
+            {primary.label === "Unlock" ? "🔒 Unlock" : primary.label}
           </button>
         </div>
       </div>
@@ -65,9 +76,11 @@ function getTypeBadge(item: Content): { label: string; className: string } {
 }
 
 function getPrimaryAction(item: Content): { label: string; className: string; aria: string } {
-  if (item.type === "LIVE_EXAM") return { label: "Join Now", className: "bg-green-600 text-white", aria: "Join live exam" };
+  if (item.type === "LIVE_EXAM") return { label: "Join", className: "bg-green-600 text-white", aria: "Join live exam" };
   if (item.isFree) return { label: "Start", className: "bg-indigo-600 text-white", aria: "Start test" };
   return { label: "Unlock", className: "bg-yellow-200 text-yellow-900", aria: "Unlock test" };
 }
+
+// Premium tag removed per request
 
 
